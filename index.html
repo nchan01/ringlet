@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ringlet 1.7 · personal binder inserts</title>
+<title>ringlet 1.11 · binder inserts</title>
 <style>@font-face {
   font-family: "Ringlet Times";
   font-weight: 400;
@@ -117,7 +117,8 @@ select { max-width: 100%; }
 .printer-presets label, .printer-presets button { margin-top: 6px; }
 .primary { font-weight: bold; }
 .export { width: 100%; min-height: 35px; margin-top: auto; }
-.paperRow { margin-bottom: 8px; }
+.paperRow, .insertRow { margin-bottom: 8px; }
+.insertRow select { width: 58%; min-height: 30px; }
 #paper { width: 58%; }
 #paper button { min-height: 29px; }
 #paper button:last-child { flex: 1.4; }
@@ -139,7 +140,19 @@ canvas { display: block; background: white; box-shadow: 0 0 0 1px var(--line), 2
 .preview.big { position: fixed; inset: 12px; z-index: 10; min-height: 0; background: var(--paper); box-shadow: 0 0 0 20px #302418a0; }
 .site-footer { display: flex; flex-wrap: wrap; gap: 3px 8px; border-top: 2px groove var(--line); padding: 8px 0 20px; font-size: .95rem; }
 .site-footer > span:first-child { margin-right: 4px; }
-.support-note { flex-basis: 100%; }
+.support-note { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; }
+.coffee-button { display: inline-flex; }
+#ringlet-app .coffee-button a {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: auto !important; min-height: 30px !important; padding: 4px 8px !important;
+  border: 1px solid var(--rule) !important; border-radius: 0 !important; box-shadow: none !important;
+  background: #fbeed1; color: var(--ink); text-decoration: none;
+  font-size: .95rem !important; line-height: 1.25 !important; text-transform: lowercase;
+}
+#ringlet-app .coffee-button .coffee-fallback:hover { background: var(--paper); }
+#ringlet-app .coffee-button:has(a:not(.coffee-fallback)) .coffee-fallback { display: none; }
+#ringlet-app .coffee-button a span { margin-inline: 0 !important; font-size: inherit !important; }
+#ringlet-app .coffee-button svg { width: 15px !important; height: auto !important; }
 
 #loaded { border: 1px solid var(--line); background: var(--surface); margin-top: 12px; padding: 9px 10px; }
 #loaded > div { min-width: 0; flex: 1; }
@@ -291,7 +304,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body>
 <div id="ringlet-app">
 <header class="wrap masthead">
-<div class="identity"><h1 class="brand">ringlet</h1><p class="tagline">personal binder inserts</p></div>
+<div class="identity"><h1 class="brand">ringlet</h1><p class="tagline">printable binder inserts</p></div>
 <div class="nav"><button id="help" class="link">print guide</button></div>
 </header>
 <main class="wrap">
@@ -307,6 +320,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="msg" role="status" hidden></div>
 <div class="group">
 <div class="labelrow"><h2>layout</h2><button class="quiet" id="layoutHelp" aria-label="about layouts"><i data-i="circle-question-mark"></i></button></div>
+<div class="row insertRow">
+<label for="insert">insert size</label>
+<select id="insert"><option value="personal">personal</option><option value="mini6">mini 6 (pocket)</option><option value="mini5">mini 5</option><option value="a5">a5</option></select>
+</div>
 <div class="seg" id="format"><button data-value="original" aria-pressed="true"><i data-i="panels-top-left"></i>original</button><button data-value="reader" aria-pressed="false"><i data-i="book-open-text"></i>reader</button><button id="foldoutOption" data-value="foldout" aria-pressed="false" hidden>fold-out</button></div>
 <p id="foldoutHint" hidden>one whole pdf page per side. trim the outside edges, punch the left edge, and fold the right panel behind it.</p>
 <div id="readerOpts" hidden>
@@ -340,16 +357,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section class="preview card" id="preview">
 <div class="bar"><h2>sheet preview</h2><span id="sample">sample</span><div class="spacer"></div><div id="face" class="seg"><button data-value="0" aria-pressed="true">front</button><button data-value="1" aria-pressed="false">back</button></div><button id="expand" class="quiet" aria-label="expand preview" title="expand preview"><i data-i="maximize-2"></i></button></div>
 <div class="stage" id="stage"><div id="desk"><canvas id="sheet" width="1485" height="1050" aria-label="a4 sheet with two personal binder inserts"></canvas></div></div>
-<div class="foot"><span class="paper"><i data-i="files"></i><span id="paperName">a4</span><span>·</span>landscape</span><div class="pager"><button id="prev" aria-label="previous sheet"><i data-i="chevron-left"></i></button><span id="counter">sheet 1 of 1</span><button id="next" aria-label="next sheet"><i data-i="chevron-right"></i></button></div><div class="zoom"><button id="less" aria-label="zoom out"><i data-i="minus"></i></button><button id="zoom" title="reset zoom">100%</button><button id="more" aria-label="zoom in"><i data-i="plus"></i></button></div></div>
+<div class="foot"><span class="paper"><i data-i="files"></i><span id="paperName">a4</span><span>·</span><span id="orientation">landscape</span></span><div class="pager"><button id="prev" aria-label="previous sheet"><i data-i="chevron-left"></i></button><span id="counter">sheet 1 of 1</span><button id="next" aria-label="next sheet"><i data-i="chevron-right"></i></button></div><div class="zoom"><button id="less" aria-label="zoom out"><i data-i="minus"></i></button><button id="zoom" title="reset zoom">100%</button><button id="more" aria-label="zoom in"><i data-i="plus"></i></button></div></div>
 </section>
-<div class="caption"><i data-i="ruler"></i>personal size<span>·</span>95 × 171 mm<span>·</span>6 rings</div>
+<div class="caption" id="insertCaption">personal · 95 × 171 mm · 6 rings</div>
 </main>
 <footer class="wrap site-footer">
   <span>made by nikki kaigi</span>
   <a href="https://www.instagram.com/nikki.kaigi/" target="_blank" rel="noopener noreferrer">instagram</a>
   <span aria-hidden="true">|</span>
   <a href="https://www.youtube.com/@nikkikaigi" target="_blank" rel="noopener noreferrer">youtube</a>
-  <p class="support-note">was this helpful? i have a weakness for oat milk lattes. <a href="https://buymeacoffee.com/nikkikaigi" target="_blank" rel="noopener noreferrer">buy me a coffee?</a> :)</p>
+  <div class="support-note">
+    <span>was this helpful? i have a weakness for oat milk lattes :)</span>
+    <div class="coffee-button">
+      <a class="coffee-fallback" href="https://buymeacoffee.com/nikkikaigi" target="_blank" rel="noopener noreferrer">buy me a coffee</a>
+      <script async src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="nikkikaigi" data-color="#fbeed1" data-emoji="" data-font="Poppins" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#FFDD00"></script>
+    </div>
+  </div>
 </footer>
 <dialog id="modal"><div class="title"><h2 id="modalTitle"></h2><button class="quiet" id="close" aria-label="close"><i data-i="x"></i></button></div><div id="body"></div></dialog>
 </div>
@@ -358,17 +381,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  A4:{name:'A4',W:297,H:210},
  Letter:{name:'US Letter',W:279.4,H:215.9}
 };
-const paperFor=job=>job?.paper==='Letter'?paperFormats.Letter:paperFormats.A4;
-const IW=95,IH=171,gap=8, holes=[22,41,60,111,130,149], PT=72/25.4;
+const insertFormats={
+ personal:{name:'personal',w:95,h:171,holes:[22,41,60,111,130,149],sampleSize:12,cols:2,rows:1},
+ mini6:{name:'mini 6 (pocket)',w:80,h:126,holes:[15.5,34.5,53.5,72.5,91.5,110.5],sampleSize:11,cols:2,rows:1},
+ mini5:{name:'mini 5',w:62,h:105,holes:[14.5,33.5,52.5,71.5,90.5],sampleSize:9.5,cols:2,rows:2},
+ a5:{name:'a5',w:148,h:210,holes:[32,51,70,140,159,178],sampleSize:13,cols:1,rows:1}
+};
+const insertFor=job=>Object.hasOwn(insertFormats,job?.insert)?insertFormats[job.insert]:insertFormats.personal;
+const dimensions=({w,h})=>w+' × '+h+' mm';
+function paperFor(job){
+ const {name,W,H}=job?.paper==='Letter'?paperFormats.Letter:paperFormats.A4;
+ const {cols,rows}=insertFor(job);
+ return cols===1||rows>1
+  ? {name,W:H,H:W,orientation:'portrait',edge:'long'}
+  : {name,W,H,orientation:'landscape',edge:'short'}
+}
+const gap=8,PT=72/25.4;
 const timesFont='"Ringlet Times", "Times New Roman", Times, serif';
 const defaultReaderFont='Times New Roman';
 // Leave 12 mm of the punched panel exposed when the flap is folded behind it.
-const foldWidth=2*IW-12;
-const sheetCount=job=>Math.ceil(job.count/(job.foldout?2:4));
+const foldWidth=format=>2*format.w-12;
+function sheetCount(job){
+ const {cols,rows}=insertFor(job);
+ return Math.ceil(job.count/(job.foldout?2:2*cols*rows))
+}
 function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function line(c,x,y,x2,y2,color='#bdbcb5',w=.17){c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
 function dot(c,x,y,r,fill,stroke){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=.18;c.stroke()}}
-function label(c,s,x,y,size,font=timesFont,color='#34362f',align='left'){c.font=size+'px '+font;c.fillStyle=color;c.textAlign=align;c.fillText(s,x,y)}
+function label(c,s,x,y,size,font=timesFont,color='#34362f',align='left',style=''){c.font=style+size+'px '+font;c.fillStyle=color;c.textAlign=align;c.fillText(s,x,y)}
 function landscape(c,x,y,w,h,n){
  c.save();c.translate(x,y);c.scale(w/100,h/44);c.beginPath();c.rect(0,0,100,44);c.clip();
  c.fillStyle='#f9ebd6';c.fillRect(0,0,100,44);
@@ -400,27 +440,36 @@ function samplePage(c,n,back){
  for(let r=0;r<12;r++){let y=63+r*8.7;if(n===1||r<4)dot(c,x+1.9,y-1.1,1.65,null,'#919b8e');line(c,x+(n===1||r<4?7:0),y,x+w,y)}
  }
 }
-function slots(sheet,back){let start=4*sheet;return back?[start+3,start+1]:[start,start+2]}
-function marks(c,back,cuts,punch,preview,width=IW){
- if(preview){c.save();c.strokeStyle='#d8d7d0';c.lineWidth=.23;c.setLineDash([1.5,1.1]);c.strokeRect(0,0,width,IH);c.restore()}
- if(cuts)for(let x of [0,width])for(let y of [0,IH]){
+function slots(sheet,back,{cols,rows}=insertFormats.personal){
+ const start=2*cols*rows*sheet;
+ return Array.from({length:cols*rows},(_,i)=>{
+  const col=i%cols;
+  // Duplex reflects the columns. Rows keep the same order on both sides.
+  const leaf=back?i-col+cols-1-col:i;
+  return start+2*leaf+Number(back)
+ })
+}
+function marks(c,back,cuts,punch,preview,{w,h,holes}){
+ if(preview){c.save();c.strokeStyle='#d8d7d0';c.lineWidth=.23;c.setLineDash([1.5,1.1]);c.strokeRect(0,0,w,h);c.restore()}
+ if(cuts)for(let x of [0,w])for(let y of [0,h]){
  const arm=3.7;
  line(c,x-arm,y,x+arm,y,'#54554e',.25);
  line(c,x,y-arm,x,y+arm,'#54554e',.25)
  }
- if(punch)for(let y of holes)dot(c,back?width-6:6,y,2.65,null,preview?'#b9bbb4':'#c6c6c6')
+ if(punch)for(let y of holes)dot(c,back?w-6:6,y,2.65,null,preview?'#b9bbb4':'#c6c6c6')
 }
-function testPage(c,n,back){
- const mid=47.5;
- label(c,back?'back':'front',mid,42,3.5,timesFont,'#6a6b62','center');
- label(c,n<2?'A':'B',mid,61,16,timesFont,'#242520','center');
- label(c,'95 × 171 mm',mid,71,4,timesFont,'#474740','center');
- label(c,back?'check the targets against the light.':'flip this sheet on the short edge.',mid,106,3.25,timesFont,'#34352f','center');
- for(const [x,y] of [[17,17],[78,17],[17,154],[78,154],[47.5,85.5]]){
+function testPage(c,n,back,format,edge){
+ const {w,h}=format,mid=w/2,ruler=h*.75;
+ label(c,back?'back':'front',mid,h*.23,3.5,timesFont,'#6a6b62','center');
+ label(c,String.fromCharCode(65+Math.floor(n/2)),mid,h*.38,14,timesFont,'#242520','center');
+ label(c,dimensions(format),mid,h*.44,3.7,timesFont,'#474740','center');
+ label(c,back?'hold the sheet to the light.':'flip on the '+edge+' edge.',mid,h*.64,3.15,timesFont,'#34352f','center');
+ for(const [x,y] of [[17,15],[w-17,15],[17,h-15],[w-17,h-15],[mid,h/2]]){
  if(back){dot(c,x,y,1.05,'#333')}else{dot(c,x,y,3,null,'#48483f');line(c,x-5,y,x+5,y,'#333');line(c,x,y-5,x,y+5,'#333')}
  }
- line(c,22.5,122,72.5,122,'#333',.25);for(let i=0;i<=50;i++)line(c,22.5+i,122,22.5+i,122-(i%5===0?3:1.3),'#333',.15);
- label(c,'50 mm at actual size',mid,129,3.3,timesFont,'#333','center');
+ line(c,mid-25,ruler,mid+25,ruler,'#333',.25);
+ for(let i=0;i<=50;i++)line(c,mid-25+i,ruler,mid-25+i,ruler-(i%5===0?3:1.3),'#333',.15);
+ label(c,'50 mm at actual size',mid,ruler+7,3.3,timesFont,'#333','center');
 }
 function fit(w,h,mw,mh){let f=Math.min(mw/w,mh/h);return [w*f,h*f]}
 const whiteBounds=new WeakMap();
@@ -451,16 +500,16 @@ async function cropBox(doc,p,n,v){
  })().catch(err=>{cache.delete(n);throw err}));
  return cache.get(n)
 }
-async function original(c,doc,n,back,scale,crop=true,width=IW){
+async function original(c,doc,n,back,scale,crop,{w:width,h:height}){
  const p=await doc.getPage(n+1),v=p.getViewport({scale:1});
  const [x,y,cw,ch]=crop?await cropBox(doc,p,n,v):[0,0,1,1];
  const contentWidth=width-16;
- const [w,h]=fit(v.width*cw,v.height*ch,contentWidth,161);
+ const [w,h]=fit(v.width*cw,v.height*ch,contentWidth,height-10);
  const view=p.getViewport({scale:Math.min(scale*w/(v.width*cw),4600/Math.max(v.width,v.height))});
  const page=canvas(Math.max(1,Math.ceil(view.width)),Math.max(1,Math.ceil(view.height)));
  try{
  await p.render({canvasContext:page.getContext('2d'),viewport:view,background:'white'}).promise;
- c.drawImage(page,x*view.width,y*view.height,cw*view.width,ch*view.height,(back?4:12)+(contentWidth-w)/2,(IH-h)/2,w,h)
+ c.drawImage(page,x*view.width,y*view.height,cw*view.width,ch*view.height,(back?4:12)+(contentWidth-w)/2,(height-h)/2,w,h)
  }finally{page.width=page.height=1;p.cleanup()}
 }
 const readerFonts=[
@@ -485,20 +534,22 @@ function availableFonts(){
  });
  return new Map(visible)
 }
-function readerPages(blocks,pt=12,font=timesFont){
- const s=pt/PT, ctx=canvas(10,10).getContext('2d'), pages=[[]],width=77;
+function readerPages(blocks,pt=12,font=timesFont,format=insertFormats.personal){
+ const s=pt/PT,ctx=canvas(10,10).getContext('2d'),pages=[[]];
+ const width=format.w-18,bottom=format.h-13;
  let y=8;
  function next(){if(pages.at(-1).length)pages.push([]);y=8}
  for(const block of blocks){
  if(block.extraLines)y+=block.extraLines*s*1.37;
- if(block.img){const [w,h]=fit(block.img.width,block.img.height,width,66);if(y+h>158)next();pages.at(-1).push({img:block.img,x:(width-w)/2,y,w,h});y+=h+3;continue}
+ if(block.img){const [w,h]=fit(block.img.width,block.img.height,width,Math.min(66,bottom-8));if(y+h>bottom)next();pages.at(-1).push({img:block.img,x:(width-w)/2,y,w,h});y+=h+3;continue}
  const text=block.text;if(!text?.trim())continue;
- const sz=block.title?s*1.63:block.heading?s*1.2:s,leading=sz*1.37;
- ctx.font=sz*10+'px '+font;
- const fits=t=>ctx.measureText(t).width<=width*10;
- if((block.heading||block.title)&&y+leading*2.2>158)next();
+ const sz=s*(block.title ? 1.63 : block.heading ? 1.2 : (block.byline||block.note ? .9 : 1));
+ const leading=sz*1.37,inset=block.inset||0,align=block.align||'left',style=block.italic||block.byline?'italic ':'';
+ ctx.font=style+sz*10+'px '+font;
+ const fits=t=>ctx.measureText(t).width<=(width-inset*2)*10;
+ const lines=[];
  let buf='';
- const push=()=>{if(!buf)return;if(y+leading>158)next();pages.at(-1).push({text:buf,x:0,y:y+sz,sz,font});y+=leading;buf=''};
+ const push=()=>{if(buf){lines.push(buf);buf=''}};
  for(const row of text.split('\n')){
  for(let token of row.trimEnd().replace(/\t/g,'    ').match(/\s*\S+/gu)||[]){
  const joined=buf+token;
@@ -509,51 +560,70 @@ function readerPages(blocks,pt=12,font=timesFont){
  }
  push();
  }
- y+=s*.78;
+ for(let i=0;i<lines.length;){
+  let room=Math.floor((bottom-y)/leading);
+  const remaining=lines.length-i;
+  if(room<Math.min(remaining,2)||((block.heading||block.title)&&room<=remaining)){
+   next();
+   room=Math.max(1,Math.floor((bottom-y)/leading))
+  }
+  if(remaining-room===1&&room>2)room--;
+  for(const end=Math.min(i+room,lines.length);i<end;i++){
+   pages.at(-1).push({text:lines[i],x:align==='center'?width/2:inset,y:y+sz,sz,font,align,style});
+   y+=leading
+  }
+ }
+ y+=s*(block.title ? .4 : block.byline ? 1.25 : .78);
  }
  return pages;
 }
-function drawReader(c,pages,n,back){
- const x=back?5:13;
+function drawReader(c,pages,n,back,format){
+ const x=back?5:13,width=format.w-18;
  for(const t of pages[n]){if(t.img)c.drawImage(t.img,x+t.x,t.y,t.w,t.h);else {
  // Match the font metrics used for wrapping at every preview and print scale.
- c.save();c.translate(x+t.x,t.y);c.scale(.1,.1);label(c,t.text,0,0,t.sz*10,t.font,'#20231f');c.restore()
+ c.save();c.translate(x+t.x,t.y);c.scale(.1,.1);label(c,t.text,0,0,t.sz*10,t.font,'#20231f',t.align,t.style);c.restore()
  }}
- line(c,x,161,x+77,161,'#c1c1bd');label(c,String(n+1),x+(back?0:77),166,2.85,timesFont,'#72746e',back?'left':'right')
+ line(c,x,format.h-10,x+width,format.h-10,'#c1c1bd');
+ label(c,String(n+1),x+(back?0:width),format.h-5,2.85,timesFont,'#72746e',back?'left':'right')
 }
 async function sheetCanvas(job,sheet,back,scale=5,preview=false,test=false){
- const {W,H}=paperFor(job);
+ const {W,H,edge}=paperFor(job),format=insertFor(job),{w,h,cols,rows}=format;
  const cv=canvas(Math.round(W*scale),Math.round(H*scale)),c=cv.getContext('2d');
  c.scale(cv.width/W,cv.height/H);c.fillStyle='white';c.fillRect(0,0,W,H);
  if(back)c.translate(job.dx,job.dy);
  if(job.foldout&&!test){
- const crease=back?foldWidth-IW:IW,n=2*sheet+Number(back);
- c.translate((W-foldWidth)/2,(H-IH)/2);
- if(n<job.count)await original(c,job.pdf,n,back,scale,false,foldWidth);
- marks(c,back,job.trim,job.punch,preview,foldWidth);
+ const width=foldWidth(format),crease=back?width-w:w,n=2*sheet+Number(back);
+ const spread={...format,w:width};
+ c.translate((W-width)/2,(H-h)/2);
+ if(n<job.count)await original(c,job.pdf,n,back,scale,false,spread);
+ marks(c,back,job.trim,job.punch,preview,spread);
  if(preview){
- c.save();c.setLineDash([1.5,1.1]);line(c,crease,4,crease,IH-4,'#77746dbb',.24);c.restore()
+ c.save();c.setLineDash([1.5,1.1]);line(c,crease,4,crease,h-4,'#77746dbb',.24);c.restore()
  }
- line(c,crease,0,crease,4,'#73746e',.25);line(c,crease,IH-4,crease,IH,'#73746e',.25);
+ line(c,crease,0,crease,4,'#73746e',.25);line(c,crease,h-4,crease,h,'#73746e',.25);
  return cv
  }
- for(const [k,n] of slots(sheet,back).entries()){
+ const side=slots(sheet,back,format);
+ const left=(W-cols*w-(cols-1)*gap)/2,top=(H-rows*h-(rows-1)*gap)/2;
+ for(const [k,n] of side.entries()){
  if(!test&&(n&~1)>=job.count)continue;
- c.save();c.translate((W-2*IW-gap)/2+k*(IW+gap),(H-IH)/2);
- if(test)testPage(c,n,back);
+ c.save();c.translate(left+(k%cols)*(w+gap),top+Math.floor(k/cols)*(h+gap));
+ if(test)testPage(c,n,back,format,edge);
  else if(n<job.count){
- if(job.pages)drawReader(c,job.pages,n,back);
- else if(job.pdf)await original(c,job.pdf,n,back,scale,job.crop!==false);
- else samplePage(c,n,back)
+ if(job.pages)drawReader(c,job.pages,n,back,format);
+ else if(job.pdf)await original(c,job.pdf,n,back,scale,job.crop!==false,format);
+ else{
+ c.save();c.scale(w/insertFormats.personal.w,h/insertFormats.personal.h);samplePage(c,n,back);c.restore()
  }
- marks(c,back,test||job.trim,test||job.punch,preview);c.restore();
+ }
+ marks(c,back,test||job.trim,test||job.punch,preview,format);c.restore();
  }
  return cv;
 }
 async function makePDF(job,mode='auto',test=false,progress=()=>{}){
  const {W,H}=paperFor(job);
  const doc=await PDFLib.PDFDocument.create();
- doc.setTitle(test?'Ringlet calibration':job.foldout?'Ringlet · Fold-outs':'Ringlet · Personal inserts');doc.setCreator('Ringlet');
+ doc.setTitle(test?'Ringlet calibration':job.title||'Ringlet · '+insertFor(job).name+' '+(job.foldout?'fold-outs':'inserts'));doc.setCreator('Ringlet');
  const total=test?1:sheetCount(job);
  let sequence=[];
  for(let i=0;i<total;i++){
@@ -573,9 +643,11 @@ async function makePDF(job,mode='auto',test=false,progress=()=>{}){
 
 const $=id=>document.getElementById(id),show=(id,b)=>$(id).hidden=!b;
 const defaults=()=>({dx:0,dy:0,manual:false});
-let prefs={work:defaults(),home:defaults(),active:'work',paper:'A4',trim:true,punch:true,crop:true,size:12,font:defaultReaderFont,fontChosen:false};
+let prefs={work:defaults(),home:defaults(),active:'work',paper:'A4',insert:'personal',trim:true,punch:true,crop:true,size:12,font:defaultReaderFont,fontChosen:false};
 try{Object.assign(prefs,JSON.parse(localStorage.getItem('ringlet-v1')||'{}'))}catch{}
 if(prefs.paper!=='Letter')prefs.paper='A4';
+if(!Object.hasOwn(insertFormats,prefs.insert))prefs.insert='personal';
+if(!Number.isFinite(prefs.size)||prefs.size<9||prefs.size>18)prefs.size=12;
 const fonts=availableFonts();
 if(!fonts.has(prefs.font)||(!prefs.fontChosen&&prefs.font==='Georgia'))prefs.font=defaultReaderFont;
 $('font').innerHTML=Array.from(fonts,([name])=>'<option value="'+name+'">'+name.toLowerCase()+'</option>').join('');
@@ -604,18 +676,20 @@ function setSource(v){
  if(src){$('filename').textContent=src.name;$('filename').title=src.name}
 }
 function ui(){
- const format=paperFor(job);
- select('paper',job.paper);$('paperName').textContent=format.name;
- $('sheet').setAttribute('aria-label',format.name+' landscape sheet with '+(job.foldout?'a fold-out binder insert':'personal binder inserts'));
+ const paper=paperFor(job),insert=insertFor(job);
+ select('paper',job.paper);$('paperName').textContent=paper.name;$('orientation').textContent=paper.orientation;
+ $('insert').value=prefs.insert;$('insertCaption').textContent=insert.name+' · '+dimensions(insert)+' · '+insert.holes.length+' rings';
+ $('sheet').setAttribute('aria-label',paper.name+' '+paper.orientation+' sheet with '+insert.name+' '+(job.foldout?'fold-out':insert.cols===1?'binder insert':'binder inserts')+(job.title?' · '+job.title:''));
+ $('sample').title=job.title||'';
  $('font').value=prefs.font;$('crop').checked=prefs.crop;$('printer').value=prefs.active;$('size').value=prefs.size;$('trim').checked=prefs.trim;$('punch').checked=prefs.punch;
  $('duplex').value=profile().manual?'manual':'auto';
  $('printHint').textContent=profile().manual
-  ? 'print the fronts single-sided at 100% in landscape, then reload the sheets and print the backs with the same settings.'
-  : 'in the print dialog, choose two-sided, short-edge flip, landscape, and 100% scale.';
+  ? 'print the fronts single-sided at 100% in '+paper.orientation+'. flip the paper on the '+paper.edge+' edge, then reload the sheets and print the backs with the same settings.'
+  : 'in the print dialog, choose '+paper.orientation+', two-sided, '+paper.edge+'-edge flip, and 100% scale.';
  if(!busy)$('save').querySelector('span').textContent=exportLabel();
  setSource(source);select('format',layout);show('readerOpts',layout==='reader');show('cropOpts',layout==='original'&&src?.kind==='pdf');show('editText',layout==='reader'&&!!src?.blocks);
  $('editText').textContent=src?.kind==='web'&&!src.pdf?'edit article text':'edit text';
- show('foldoutOption',!!src?.pdf);show('foldoutHint',job.foldout);
+ show('foldoutOption',!!src?.pdf&&insert.cols>1);show('foldoutHint',job.foldout);
  const count=sheetCount(job);sheet=Math.min(sheet,count-1);
  if(src){
  const inserts=job.foldout?count:Math.ceil(job.count/2);
@@ -642,11 +716,16 @@ async function paint(){
  }catch(err){if(id===renderID)message('Preview failed. Try an unlocked PDF or a different page. '+err.message)}
 }
 const sampleBlocks=[{text:'A week in the hills',title:true},{text:'Monday morning',heading:true},{text:'The road out of town climbs between two rows of cypress trees. There is a low wall at the bend where you can sit and see the valley, all the way to the river.'},{text:'I brought a pencil and a few sheets of paper. Each morning I drew the same view and wrote down one thing that had changed.'},{text:'Tuesday',heading:true},{text:'The first day I noticed the colour of the hills. Today I could see the paths between them. One led down to a tiny orchard where the trees had been planted in pairs.'},{text:'A note for next time',heading:true},{text:'Pack a little less. Leave an afternoon open for the long way home.'}];
+const defaultSample={"title":"On Keeping a Notebook","blocks":[{"text":"On Keeping a Notebook","title":true},{"text":"by Joan Didion","byline":true},{"text":"\"'That woman Estelle,'\" the note reads, \"'is partly the reason why George Sharp and I are separated today.' Dirty crepe-de-Chine wrapper, hotel bar, Wilmington RR, 9:45 a.m. August Monday morning.\""},{"text":"Since the note is in my notebook, it presumably has some meaning to me. I study it for a long while. At first I have only the most general notion of what I was doing on an August Monday morning in the bar of the hotel across from the Pennsylvania Railroad station in Wilmington, Delaware (waiting for a train? missing one? 1960? 1961? why Wilmington?), but I do remember being there. The woman in the dirty crepe-de-Chine wrapper had come down from her room for a beer, and the bartender had heard before the reason why George Sharp and she were separated today. \"Sure,\" he said, and went on mopping the floor. \"You told me.\" At the other end of the bar is a girl. She is talking, pointedly, not to the man beside her but to a cat lying in the triangle of sunlight cast through the open door. She is wearing a plaid silk dress from Peck & Peck, and the hem is coming down."},{"text":"Here is what it is: the girl has been on the Eastern Shore, and now she is going back to the city, leaving the man beside her, and all she can see ahead are the viscous summer sidewalks and the 3 a.m. long-distance calls that will make her lie awake and then sleep drugged through all the steaming mornings left in August (1960? 1961?). Because she must go directly from the train to lunch in New York, she wishes that she had a safety pin for the hem of the plaid silk dress, and she also wishes that she could forget about the hem and the lunch and stay in the cool bar that smells of disinfectant and malt and make friends with the woman in the crepe-de-Chine wrapper. She is afflicted by a little self- pity, and she wants to compare Estelles. That is what that was all about."},{"text":"Why did I write it down? In order to remember, of course, but exactly what was it I wanted to remember? How much of it actually happened? Did any of it? Why do I keep a notebook at all? It is easy to deceive oneself on all those scores. The impulse to write things down is a peculiarly compulsive one, inexplicable to those who do not share it, useful only accidentally, only secondarily, in the way that any compulsion tries to justify itself. I suppose that it begins or does not begin in the cradle. Although I have felt compelled to write things down since I was five years old, I doubt that my daughter ever will, for she is a singularly blessed and accepting child, delighted with life exactly as life presents itself to her, unafraid to go to sleep and unafraid to wake up. Keepers of private notebooks are a different breed altogether, lonely and resistant rearrangers of things, anxious malcontents, children afflicted apparently at birth with some presentiment of loss."},{"text":"My first notebook was a Big Five tablet, given to me by my mother with the sensible suggestion that I stop whining and learn to amuse myself by writing down my thoughts. She returned the tablet to me a few years ago; the first entry is an account of a woman who believed herself to be freezing to death in the Arctic night, only to find, when day broke, that she had stumbled onto the Sahara Desert, where she would die of the heat before lunch. I have no idea what turn of a five-year-old's mind could have prompted so insistently \"ironic\" and exotic a story, but it does reveal a certain predilection for the extreme which has dogged me into adult life; perhaps if I were analytically inclined I would find it a truer story than any I might have told about Donald Johnson's birthday party or the day my cousin Brenda put Kitty Litter in the aquarium."},{"text":"So the point of my keeping a notebook has never been, nor is it now, to have an accurate factual record of what I have been doing or thinking. That would be a different impulse entirely, an instinct for reality which I sometimes envy but do not possess. At no point have I ever been able successfully to keep a diary; my approach to daily life ranges from the grossly negligent to the merely absent, and on those few occasions when I have tried dutifully to record a day's events, boredom has so overcome me that the results are mysterious at best. What is this business about \"shopping, typing piece, dinner with E, depressed\"? Shopping for what? Typing what piece? Who is E? Was this \"E\" depressed, or was I depressed? Who cares?"},{"text":"In fact I have abandoned altogether that kind of pointless entry; instead I tell what some would call lies. \"That's simply not true,\" the members of my family frequently tell me when they come up against my memory of a shared event. \"The party was not for you, the spider was not a black widow, it wasn't that way at all.\" Very likely they are right, for not only have I always had trouble distinguishing between what happened and what merely might have happened, but I remain unconvinced that the distinction, for my purposes, matters. The cracked crab that I recall having for lunch the day my father came home from Detroit in 1945 must certainly be embroidery, worked into the day's pattern to lend verisimilitude; I was ten years old and would not now remember the cracked crab. The day's events did not turn on cracked crab. And yet it is precisely that fictitious crab that makes me see the afternoon all over again, a home movie run all too often, the father bearing gifts, the child weeping, an exercise in family love and guilt. Or that is what it was to me. Similarly, perhaps it never did snow that August in Vermont; perhaps there never were flurries in the night wind, and maybe no one else felt the ground hardening and summer already dead even as we pretended to bask in it, but that was how it felt to me, and it might as well have snowed, could have snowed, did snow."},{"text":"How it felt to me: that is getting closer to the truth about a notebook. I sometimes delude myself about why I keep a notebook, imagine that some thrifty virtue derives from preserving everything observed. See enough and write it down, I tell myself, and then some morning when the world seems drained of wonder, some day when I am only going through the motions of doing what I am supposed to do, which is write - on that bankrupt morning I will simply open my notebook and there it will all be, a forgotten account with accumulated interest, paid passage back to the world out there: dialogue overheard in hotels and elevators and at the hat-check counter in Pavillon (one middle-aged man shows his hat check to another and says, \"That's my old football number\"); impressions of Bettina Aptheker and Benjamin Sonnenberg and Teddy (\"Mr. Acapulco\") Stauffer; careful aperçus about tennis bums and failed fashion models and Greek shipping heiresses, one of whom taught me a significant lesson (a lesson I could have learned from F. Scott Fitzgerald, but perhaps we all must meet the very rich for ourselves) by asking, when I arrived to interview her in her orchid-filled sitting room on the second day of a paralyzing New York blizzard, whether It was snowing outside."},{"text":"I imagine, in other words, that the notebook is about other people. But of course it is not. I have no real business with what one stranger said to another at the hat-check, counter in Pavillon; in fact I suspect that the line \"That's' my old football number\" touched not my own imagination at all, but merely some memory of something once read, probably \"The Eighty-Yard Run.\" Nor is my concern with a woman in a dirty crepe-de-Chine wrapper in a Wilmington bar. My stake is always, of course, in the unmentioned girl in the plaid silk dress. Remember what it was to be me: that is always the point."},{"text":"It is a difficult point to admit. We are brought up in the ethic that others, any others, all others, are by definition more interesting than ourselves; taught to be diffident, just this side of self-effacing. (\"You're the least important person in the room and don't forget it,\" Jessica Mitford's governess would hiss in her ear on the advent of any social occasion; I copied that into my notebook because it is only recently that I have been able to enter a room without hearing some such phrase in my inner ear.) Only the very young and the very old may recount their dreams at breakfast, dwell upon self, interrupt with memories of beach picnics and favorite Liberty lawn dresses and the rainbow trout in a creek near Colorado Springs. The rest of us are expected, rightly, to affect absorption in other people's favorite dresses, other people's trout."},{"text":"And so we do. But our notebooks give us away, for however dutifully we record what we see around us, the common denominator of all we see is always, transparently, shamelessly, the implacable \"I.\" We are not talking here about the kind of notebook that is patently for public consumption, a structural conceit for binding together a series of graceful pensees; we are talking about something private, about bits of the mind's string too short to use, an indiscriminate and erratic assemblage with meaning only for its maker."},{"text":"And sometimes even the maker has difficulty with the meaning. There does not seem to be, for example, any point in my knowing for the rest of my life that, during 1964, 720 tons of soot fell on every square mile of New York City, yet there it is in my notebook, labeled \"FACT\". Nor do I really need to remember that Ambrose Bierce liked to spell Leland Stanford's name \"£eland $tanford\" or that \"smart women almost always wear black in Cuba,\" a fashion hint without much potential for practical application. And does not the relevance of these notes seem marginal at best?:"},{"text":"In the basement museum of the Inyo County Courthouse in Independence, California, sign pinned to a mandarin coat: \"This MANDARIN COAT was often worn by Mrs. Minnie S. Brooks when giving lectures on her TEAPOT COLLECTION.\"","inset":3},{"text":"Redhead getting out of car in front of Beverly Wilshire Hotel, chinchilla stole, Vuitton bags with tags reading:","inset":3},{"text":"MRS LOU FOX\nHOTEL SAHARA\nVEGAS","inset":3,"align":"center"},{"text":"Well, perhaps not entirely marginal. As a matter of fact, Mrs. Minnie S. Brooks and her MANDARIN COAT pull me back into my own childhood, for although I never knew Mrs. Brooks and did not visit Inyo County until I was thirty, I grew up in just such a world, in houses cluttered with Indian relics and bits of gold ore and ambergris and the souvenirs my Aunt Mercy Farnsworth brought back from the Orient. It is a long way from that world to Mrs. Lou Fox's world, where we all live now, and is it not just as well to remember that? Might not Mrs. Minnie S. Brooks help me to remember what I am? Might not Mrs. Lou Fox help me to remember what I am not?"},{"text":"But sometimes the point is harder to discern. What exactly did I have in mind when I noted down that it cost the father of someone I know $650 a month to light the place on the Hudson in which he lived before the Crash? What use was I planning to make of this line by Jimmy Hoffa: \"I may have my faults, but being wrong ain't one of them\"? And although I think it interesting to know where the girls who travel with the Syndicate have their hair done when they find themselves on the West Coast, will I ever make suitable use of it? Might I not be better off just passing it on to John O'Hara? What is a recipe for sauerkraut doing in my notebook? What kind of magpie keeps this notebook? \"He was born the night the Titanic went down.\" That seems a nice enough line, and I even recall who said it, but is it not really a better line in life than it could ever be in fiction?"},{"text":"But of course that is exactly it: not that I should ever use the line, but that I should remember the woman who said it and the afternoon I heard it. We were on her terrace by the sea, and we were finishing the wine left from lunch, trying to get what sun there was, a California winter sun. The woman whose husband was born the night the Titanic went down wanted to rent her house, wanted to go back to her children in Paris. I remember wishing that I could afford the house, which cost $1,000 a month. \"Someday you will,\" she said lazily. \"Someday it all comes.\" There in the sun on her terrace it seemed easy to believe in someday, but later I had a low-grade afternoon hangover and ran over a black snake on the way to the supermarket and was flooded with inexplicable fear when I heard the checkout clerk explaining to the man ahead of me why she was finally divorcing her husband. \"He left me no choice,\" she said over and over as she the punched the register. \"He has a little seven-month-old baby by her, he left me no choice.\" I would like to believe that my dread then was for the human condition, but of course it was for me, because I wanted a baby and did not then have one and because I wanted to own the house that cost $1,000 a month to rent and because I had a hangover."},{"text":"It all comes back. Perhaps it is difficult to see the value in having one's self back in that kind of mood, but I do see it; I think we are well advised to keep on nodding terms with the people we used to be, whether we find them attractive company or not. Otherwise they turn up unannounced and surprise us, come hammering on the mind's door at 4 a.m. of a bad night and demand to know who deserted them, who betrayed them, who is going to make amends. We forget all too soon the things we thought we could never forget. We forget the loves and the betrayals alike, forget what we whispered and what we screamed, forget who we were. I have already lost touch with a couple of people I used to be; one of them, a seventeen-year-old, presents little threat, although it would be of some interest to me to know again what it feels like to sit on a river levee drinking vodka-and-orange-juice and listening to Les Paul and Mary Ford and their echoes sing \"How High the Moon\" on the car radio. (You see I still have the scenes, but I no longer perceive myself among those present, no longer could even improvise the dialogue.) The other one, a twenty-three-year-old, bothers me more. She was always a good deal of trouble, and I suspect she will reappear when I least want to see her, skirts too long, shy to the point of aggravation, always the injured party, full of recriminations and little hurts and stories I do not want to hear again, at once saddening me and angering me with her vulnerability and ignorance, an apparition all the more insistent for being so long banished."},{"text":"It is a good idea, then, to keep in touch, and I suppose that keeping in touch is what notebooks are all about. And we are all on our own when it comes to keeping those lines open to ourselves: your notebook will never help me, nor mine you. \"So what's new in the whiskey business?\" What could that possibly mean to you? To me it means a blonde in a Pucci bathing suit sitting with a couple of fat men by the pool at the Beverly Hills Hotel. Another man approaches, and they all regard one another in silence for a while. \"So what's new in the whiskey business?\" one of the fat men finally says by way of welcome, and the blonde stands up, arches one foot and dips it in the pool looking all the while at the cabana where Baby Pignatari is talking on the telephone. That is all there is to that, except that several years later I saw the blonde coming out of Saks Fifth Avenue in New York with her California complexion and a voluminous mink coat. In the harsh wind that day she looked old and irrevocably tired to me, and even the skins in the mink coat were not worked the way they were doing them that year, not the way she would have wanted them done, and there is the point of the story. For a while after that I did not like to look in the mirror, and my eyes would skim the newspapers and pick out only the deaths, the cancer victims, the premature coronaries, the suicides, and I stopped riding the Lexington Avenue IRT because I noticed for the first time that all the strangers I had seen for years - the man with the seeing-eye dog, the spinster who read the classified pages every day, the fat girl who always got off with me at Grand Central - looked older than they once had."},{"text":"It all comes back. Even that recipe for sauerkraut: even that brings it back. I was on Fire Island when I first made that sauerkraut, and it was raining, and we drank a lot of bourbon and ate the sauerkraut and went to bed at ten, and I listened to the rain and the Atlantic and felt safe. I made the sauerkraut again last night and it did not make me feel any safer, but that is, as they say, another story."},{"text":"(1966), in Slouching Towards Bethlehem, 1969, London: Andre Deutch.","note":true,"italic":true}]};
 function compose(reset=false){
  if(reset){back=false;sheet=0;zoom=1}
+ const insert=insertFor(prefs);
  let pages=null;
- if(layout==='reader'||(src&&!src.pdf))pages=readerPages(src?.blocks||sampleBlocks,prefs.size,fonts.get(prefs.font));
- job={paper:prefs.paper,pdf:src?.pdf,crop:src?.kind==='pdf'&&prefs.crop,foldout:layout==='foldout',pages,count:pages?.length||src?.pdf?.numPages||4,trim:prefs.trim,punch:prefs.punch,...profile()};
+ if(layout==='reader'||(src&&!src.pdf))
+  pages=readerPages(src?.blocks||defaultSample?.blocks||sampleBlocks,prefs.size,fonts.get(prefs.font),insert);
+ else if(!src&&defaultSample)
+  pages=readerPages(defaultSample.blocks,insert.sampleSize,timesFont,insert);
+ job={paper:prefs.paper,insert:prefs.insert,pdf:src?.pdf,crop:src?.kind==='pdf'&&prefs.crop,foldout:layout==='foldout',pages,count:pages?.length||src?.pdf?.numPages||4,trim:prefs.trim,punch:prefs.punch,title:src?null:defaultSample?.title,...profile()};
  paint()
 }
 // Use a stream reader explicitly. Some versions of WebKit expose getReader()
@@ -733,7 +812,7 @@ async function pdfBlocks(doc){
  return blocks
 }
 async function changeLayout(v){
- if(v===layout||(v==='foldout'&&!src?.pdf))return;
+ if(v===layout||(v==='foldout'&&(!src?.pdf||insertFor(prefs).cols===1)))return;
  message();
  if(v==='original'&&src&&!src.pdf){message('For an exact website layout, use Print → Save as PDF in your browser, then drop that PDF here.');return}
  if(v==='reader'&&src?.pdf&&!src.blocks){
@@ -769,6 +848,13 @@ choices('paper',v=>{
  prefs.paper=v;persist();
  job={...job,paper:v};paint();zoomTo(zoom)
 });
+$('insert').onchange=()=>{
+ const value=$('insert').value;
+ if(!Object.hasOwn(insertFormats,value)||prefs.insert===value)return;
+ prefs.insert=value;persist();message();
+ if(layout==='foldout'&&insertFor(prefs).cols===1)layout='original';
+ compose(true)
+};
 $('printer').onchange=e=>{prefs.active=e.target.value;persist();compose()};
 $('duplex').onchange=e=>{profile().manual=e.target.value==='manual';persist();compose()};
 $('font').onchange=()=>{
@@ -854,15 +940,23 @@ function pasteArticle(url){
 $('paste').onclick=()=>pasteArticle();
 
 $('help').onclick=()=>{
+ const insert=insertFor(job),paper=paperFor(job);
+ const stacking=insert.rows>1?'Start with the top row. Take the left insert first, then the right. Repeat for the bottom row and stack each new sheet underneath.'
+  :insert.cols===1?'Lift the insert from the center of each sheet.'
+  :'Take the left insert first, then the right. Stack each new sheet underneath.';
  const finish=job.foldout
-  ? '<p><b>4. Trim, punch and fold.</b> Align each cut with the centers of the crosses on the front. The trimmed spread is '+foldWidth+' × 171 mm. Punch the left edge through one layer. Crease between the two fold marks and tuck the right panel behind the left.</p>'
-  : '<p><b>4. Cut and punch.</b> Align each cut with the centers of the crosses on the front. Take the left insert first, then the right. Stack each new sheet underneath. Punch along the light guides with your Personal six-hole punch.</p>';
+  ? '<p><b>4. Trim, punch and fold.</b> Cut through the centers of the crosses on the front. The trimmed spread is '+dimensions({w:foldWidth(insert),h:insert.h})+'. Punch the left edge through one layer. Crease between the two fold marks and tuck the right panel behind the left.</p>'
+  : '<p><b>4. Cut and punch.</b> Cut through the centers of the crosses on the front. '+stacking+' Punch along the '+insert.holes.length+' light guides.</p>';
  const method=profile().manual
-  ? 'Download the fronts and backs separately. Print the fronts single-sided, then reload the sheets to print the backs.'
-  : 'Turn on two-sided printing and choose “flip on short edge”. If your printer prints one side at a time, choose manual under two-sided printing in Ringlet.';
- dialog('Print guide','<p><b>1. Choose your content.</b> Drop in a PDF or import a public website. Select Reader to change the font and size, or Fold-out to span a whole PDF page across a fold.</p><p><b>2. Download and print.</b> In the print dialog, choose '+paperFor(job).name+' landscape, actual size (100%), and one page per sheet. Turn off “Fit” and booklet printing. '+method+'</p><p><b>3. Check the first sheet.</b> Hold it to the light. If the front and back are offset, open printer presets and alignment and choose calibrate printer. A finished insert should measure 95 × 171 mm'+(job.foldout?' when folded':'')+'.</p>'+finish);
+  ? 'Download the fronts and backs separately. Print the fronts single-sided. Flip the paper on the '+paper.edge+' edge, then reload the sheets to print the backs.'
+  : 'Turn on two-sided printing and choose “flip on '+paper.edge+' edge”. If your printer prints one side at a time, choose manual under two-sided printing in Ringlet.';
+ dialog('Print guide','<p><b>1. Choose an insert size.</b> Match it to the pages in your binder. Then select the paper in your printer under paper size.</p><p><b>2. Download and print.</b> Use the sample, drop in a PDF, or import a public website. In the print dialog, choose '+paper.name+' '+paper.orientation+', actual size (100%), and one page per sheet. Turn off “Fit” and booklet printing. '+method+'</p><p><b>3. Check the first sheet.</b> Hold it to the light. If the front and back are offset, open printer presets and alignment and choose calibrate printer. A finished insert should measure '+dimensions(insert)+(job.foldout?' when folded':'')+'.</p>'+finish);
 };
-$('layoutHelp').onclick=()=>dialog('Choose a layout','<p><b>Original</b> fits each PDF page inside the punch margin. It trims white margins automatically. Turn off Remove white margins to keep the whole page.</p><p><b>Reader</b> reflows selectable PDF text or an article in your chosen font and size. Use Edit text to remove unwanted text and fix spacing. PDF graphics, columns and tables can be lost in Reader.</p><p><b>Fold-out</b> fits one complete PDF page on each side of a '+foldWidth+' × 171 mm spread. The print has two small marks for the fold.</p><p>For a webpage that requires sign-in, save it as a PDF in your browser first. Pasted text uses Reader only.</p>');
+$('layoutHelp').onclick=()=>{
+ const insert=insertFor(job);
+ const foldout=insert.cols===1?'':'<p><b>Fold-out</b> fits one complete PDF page on each side of a '+dimensions({w:foldWidth(insert),h:insert.h})+' spread. The print has two small marks for the fold.</p>';
+ dialog('Choose a layout','<p><b>Original</b> fits each PDF page inside the punch margin. It trims white margins automatically. Turn off Remove white margins to keep the whole page.</p><p><b>Reader</b> reflows selectable PDF text or an article in your chosen font and size. Use Edit text to remove unwanted text and fix spacing. PDF graphics, columns and tables can be lost in Reader.</p>'+foldout+'<p>For a webpage that requires sign-in, save it as a PDF in your browser first. Pasted text uses Reader only.</p>');
+};
 function downloadBytes(data,name){
  const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000)
 }
@@ -872,27 +966,30 @@ async function save(mode='auto',test=false,config=job){
  try{
  PDFLib=PDFLib||await moduleFor('lib');
  const data=await makePDF(config,mode,test,(i,total)=>{const t='Preparing '+i+' of '+total+'…';$('save').querySelector('span').textContent=t;if(status)status.textContent=t});
- const stem=test?'Ringlet-Test':src?src.name.replace(/\.pdf$/i,'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,60)||'Ringlet':'Ringlet-Sample';
- const filename=stem+(config.foldout&&!test?'-Fold-out':'')+'-'+config.paper+(mode==='auto'?'':'-'+(mode==='reverse'?'backs-reversed':mode))+'.pdf';
+ const name=src?.name||config.title||'Ringlet-Sample';
+ const stem=test?'Ringlet-Test':name.replace(/\.pdf$/i,'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,60)||'Ringlet';
+ const size=config.insert&&config.insert!=='personal'?'-'+config.insert:'';
+ const filename=stem+(config.foldout&&!test?'-Fold-out':'')+size+'-'+config.paper+(mode==='auto'?'':'-'+(mode==='reverse'?'backs-reversed':mode))+'.pdf';
  const result=await downloadBytes(data,filename);if(status)status.textContent=result===false?'Save cancelled.':'PDF ready. Print at 100%.';
  }catch(e){let t='Could not save this PDF. '+(e.message||'Try again with a smaller document.');if(status&&$('modal').open)status.textContent=t;else message(t)}
  finally{lock(false)}
 }
 $('save').onclick=()=>{
  if(!profile().manual)return save();
- dialog('Manual printing','<p>Print the fronts single-sided on '+paperFor(job).name+' at 100%. Reload the stack with the blank side ready to print. If the last sheet will feed first, reverse the backs.</p><button class="outline" id="fronts">Download fronts</button><select id="order" aria-label="Order of backs"><option value="backs">First sheet feeds first</option><option value="reverse">Last sheet feeds first</option></select><button class="primary" id="backs">Download backs</button><p id="saving" role="status"></p>');
+ const paper=paperFor(job);
+ dialog('Manual printing','<p>Print the fronts single-sided on '+paper.name+' in '+paper.orientation+' at 100%. <b>Flip the paper on the '+paper.edge+' edge</b>, then reload the stack with the blank side ready to print. If the last sheet will feed first, reverse the backs.</p><button class="outline" id="fronts">Download fronts</button><select id="order" aria-label="Order of backs"><option value="backs">First sheet feeds first</option><option value="reverse">Last sheet feeds first</option></select><button class="primary" id="backs">Download backs</button><p id="saving" role="status"></p>');
  $('fronts').onclick=()=>save('fronts');$('backs').onclick=()=>save($('order').value)
 };
 $('cal').onclick=()=>{
- const p=profile();
- const method=p.manual?'Print page 1, then reload the same sheet and print page 2 on the back.':'Print both pages on one sheet and flip on the short edge.';
- dialog('Calibrate printer','<p><b>'+$('printer').selectedOptions[0].textContent+'</b></p><p>Use '+paperFor(job).name+' paper at actual size (100%) in landscape. '+method+' Check the 50 mm ruler. Hold the sheet to the light with the <b>back facing you</b>.</p><p>Move the black dots toward the crosshairs. Positive values move the back right or down. Offsets are in millimetres.</p><div class="row"><label for="dx">Horizontal · right +</label><input id="dx" type="number" min="-8" max="8" step=".1" value="'+p.dx+'"></div><div class="row"><label for="dy">Vertical · down +</label><input id="dy" type="number" min="-8" max="8" step=".1" value="'+p.dy+'"></div><button class="outline" id="test">Download test sheet</button><button class="primary" id="apply">Save to preset</button><p id="saving" role="status"></p>');
+ const p=profile(),paper=paperFor(job);
+ const method=p.manual?'Print page 1. Flip the paper on the '+paper.edge+' edge, then reload the same sheet and print page 2 on the back.':'Print both pages on one sheet and flip on the '+paper.edge+' edge.';
+ dialog('Calibrate printer','<p><b>'+$('printer').selectedOptions[0].textContent+'</b></p><p>Use '+paper.name+' paper at actual size (100%) in '+paper.orientation+'. '+method+' Check the 50 mm ruler. Hold the sheet to the light with the <b>back facing you</b>.</p><p>Move the black dots toward the crosshairs. Positive values move the back right or down. Offsets are in millimetres.</p><div class="row"><label for="dx">Horizontal · right +</label><input id="dx" type="number" min="-8" max="8" step=".1" value="'+p.dx+'"></div><div class="row"><label for="dy">Vertical · down +</label><input id="dy" type="number" min="-8" max="8" step=".1" value="'+p.dy+'"></div><button class="outline" id="test">Download test sheet</button><button class="primary" id="apply">Save to preset</button><p id="saving" role="status"></p>');
  const offsets=()=>{for(let id of ['dx','dy'])if(!$(id).reportValidity())return null;return {dx:Number($('dx').value),dy:Number($('dy').value)}};
  $('test').onclick=()=>{let v=offsets();if(v)save('auto',true,{...job,...v})};
  $('apply').onclick=()=>{let v=offsets();if(v){Object.assign(p,v);persist();compose();close()}}
 };
 updateIcons();compose();
-document.fonts?.load('16px "Ringlet Times"').then(()=>compose()).catch(()=>{});
+if(document.fonts)Promise.all([document.fonts.load('16px "Ringlet Times"'),document.fonts.load('italic 16px "Ringlet Times"')]).then(()=>compose()).catch(()=>{});
 const readerMarker=/^(?:\\|#{1,2} |\[Image \d+\]$)/;
 function editReaderText(){
  const images=[];
